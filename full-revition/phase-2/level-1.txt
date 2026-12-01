@@ -1,0 +1,43 @@
+2. Level 1 – Comparison operators
+Beginner
+ 12 exercises
+
+Practice $eq, $ne, $gt, $gte, $lt, $lte.
+No.	Exercise
+1	Find users whose age is exactly 22 using $eq.
+db.users.find({age:{$eq:22}})
+----------------------------------------------
+2	Find users whose role is not developer using $ne.
+db.users.find({role:{$ne:'delevoper'}})
+-------------------------------------------------------------
+3	Find users whose salary is greater than 50,000 using $gt.
+db.users.find({salary:{$gt:50000}})
+----------------------------------------------
+4	Find users whose salary is greater than or equal to 50,000 using $gte.4
+db.users.find({salary:{$gte:50000}})
+------------------------------------------------
+
+5	Find users whose age is less than 25 using $lt.
+db.users.find({age:{$lt:25}})
+-----------------------------------------------------
+6	Find users whose age is less than or equal to 25 using $lte.
+db.users.find({age:{$lte:25}})
+---------------------------------------------------------
+7	Find users whose salary is not equal to 30,000.
+db.users.find({salary:{$ne:30000}})
+---------------------------------------
+8	Find users older than 25 years.
+db.users.find({age:{$gt:25}})
+--------------------------------------
+9	Find users earning between 30,000 and 60,000 (inclusive).
+db.users.find({salary:{$gt:30000,$lt:60000}})
+----------------------------------------------------------
+10	Find users younger than 30 years and earning more than 40,000.
+db.users.find({$and:[{age:{$gt:30}},{salary:{$gt:40000}}]})
+--------------------------------------------------------------------------------
+11	Find users whose age is greater than or equal to 25 and salary is less than 70,000.
+db.users.find({$and:[{age:{$gt:25,}},{salary:{$lt:70000}}]})
+-----------------------------------------------------------------
+12	Find users whose salary is below 35,000 or above 70,000.
+db.users.find({$or:[{salary:{$lt:35000}},{salary:{$gt:70000}}]})
+
