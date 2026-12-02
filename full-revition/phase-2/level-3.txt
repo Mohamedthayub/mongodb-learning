@@ -1,0 +1,30 @@
+No.	Exercise
+21	Find users who belong to IT department AND have salary greater than 40,000.
+db.users.find({$and:[{department:'IT'},{salary:{$gt:40000}}]})
+-----------------------------------------------------------
+22	Find users who are either developers OR managers.
+ db.users.find({$or:[{role:'developer'},{role:'managers'}]})
+ -------------------------------------------------------------
+23	Find users who are active AND younger than 25.
+db.users.find({$and:[{isActive:true},{age:{$gt:25}}]})
+----------------------------------------------------------------------
+24	Find users who belong to IT OR Finance department AND have salary above 50,000.
+db.users.find({$and:[{department:{$in:['IT','Finance']}},{salary:{$gt:50000}}]})
+----------------------------------------------------------------------------
+25	Find users who are NOT active using $not.
+db.users.find({isActive:{$not:{$eq:true}}})
+---------------------------------------------------------
+26	Find users whose age is NOT greater than 25 using $not.
+db.users.find({age:{$not:{$gt:25}}})
+-----------------------------------------------
+27	Find users who are developers AND earn more than 30,000 AND are active.
+db.users.find({$and:[{isActive:true},{salary:{$gt:30000}}]})
+-----------------------------------------------------------------
+28	Find users who are managers OR have a salary greater than 75,000.
+ db.users.find({$or:[{salary:{$gt:75000}},{role:'manager'}]})
+ -------------------------------------------------------------
+29	Find users who belong to IT AND (have role developer OR intern).
+db.users.find({$and:[{department:'IT'},{role:{$in:['developer','intern']}}]})
+-------------------------------------------------------------------
+30	Find users who are NOT designers AND salary is greater than 40,000.
+db.users.find({$and:[{department:{$nin:['Design']}},{salary:{$gt:40000}}]})

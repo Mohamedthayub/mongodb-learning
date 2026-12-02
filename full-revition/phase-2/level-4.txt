@@ -1,0 +1,6 @@
+No.	Exercise
+31	Find users who have an email field using $exists: true.
+32	Find users who don't have an email field using $exists: false.
+33	Find users whose email field exists and is not null.
+34	Find users whose phone field exists.
+35	Find users who have an address field.
