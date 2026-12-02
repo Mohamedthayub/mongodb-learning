@@ -1,0 +1,26 @@
+No.	Exercise
+13	Find users whose role is either developer or manager using $in.
+db.users.find({role:{$in:["developer","manager"]}})
+---------------------------------------------
+14	Find users whose department is either IT or Design.
+ db.users.find({department:{$in:['IT','Design']}})
+ ----------------------------------------------------------
+15	Find users whose age is either 22, 25, or 30.
+ db.users.find({age:{$in:[22,25,30]}})
+ -------------------------------------------------------------
+16	Find users whose role is not developer, manager, or intern using $nin.
+db.users.find({role:{$nin:['developer','manager','intern']}})
+--------------------------------------------------
+
+17	Find users whose department is not HR or Finance.
+db.users.find({department:{$nin:['HR','Finance']}})
+-----------------------------------------------------
+18	Find users whose salary is not 30,000, 35,000, or 50,000.
+db.users.find({salary:{$nin:[30000,35000,50000]}})
+------------------------------------------------------------------
+19	Find users whose skills contain either MongoDB or Python using $in.
+db.users.find({skills:{$in:['MongoDB','Python']}})
+--------------------------------------------------------------
+20	Find users whose skills do not contain JavaScript using $nin.
+db.users.find({skills:{$nin:['Javascript']}})
+-------------------------------------------------------------
