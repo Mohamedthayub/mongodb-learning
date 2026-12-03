@@ -1,6 +1,16 @@
 No.	Exercise
 31	Find users who have an email field using $exists: true.
+db.users2.find({email:{$exists:true}})
+--------------------------------------------
 32	Find users who don't have an email field using $exists: false.
+db.users2.find({email:{$exists:false}})
+---------------------------------
 33	Find users whose email field exists and is not null.
-34	Find users whose phone field exists.
-35	Find users who have an address field.
+db.users2.find({email:{$exists:true,$type:"null"}})
+-------------------------------------------------------
+34	Find users whose phone field exists
+db.users2.find({phone:{$exists:true}})
+-----------------------------------------------
+35	Find users who have an address field
+db.users2.find({address:{$exists:true}})
+---------------------------------------------
