@@ -1,0 +1,20 @@
+Practice $regex.
+No.	Exercise
+36	Find users whose names start with M.
+db.users2.find({name:{$regex:/^M/}})
+--------------------------------------
+37	Find users whose names end with a.
+db.users2.find({name:{$regex:/a^/}})
+----------------------------------------
+38	Find users whose names contain ar.
+db.users2.find({name:{$regex:"ar",$options:"i"}})
+-----------------------------------------------
+39	Find users whose names contain a, regardless of uppercase or lowercase.
+db.users2.find({name:{$regex:'[a-zA-Z]'}})
+-------------------------------------------------------
+40	Find users whose role starts with senior.
+db.users2.find({role:{$regex:"senior",$options:"i"}})
+------------------------------------------------
+41	Find users whose email ends with example.com.
+db.users2.find({email:{$regex:/example.com^/}})
+----------------------------------------------
