@@ -1,0 +1,23 @@
+9. Final challenge – Real-world queries
+(Advanced)
+
+These combine multiple operators. Try without looking at documentation initially.
+No.	Challenge
+55	Find active developers earning between ₹30,000 and ₹60,000.
+db.users.find({$and:[{isActive:true},{salary:{$gt:30000,$lt:60000}}]})
+-------------------------------------------------------------------------------------
+56	Find users living in Tamil Nadu who have MongoDB as a skill.
+db.users.find({$and:[{'address.state':'Tamil Nadu'},{skills:'MongoDB'}]})
+------------------------------------------------------------------
+57	Find users who are either managers or senior developers and earn more than ₹60,000.
+db.users.find({$and:[{role:{$in:['manager','senior developer']}},{salary:{$gt:60000}}]})
+---------------------------------------------------------------------------
+58	Find users younger than 25 who belong to IT or Design.
+db.users.find({$and:[{age:{$lt:25}},{department:{$in:['IT','Design']}}]})
+----------------------------------------------------------------------------
+59	Find active users who have either Node.js or Python skills and earn above ₹30,000.
+db.users.find({$and:[{isActive:true},{skills:{$in:['Node.js','Python']}},{salary:{$gt:30000}}]})
+-----------------------------------------------------------------------------------------------
+60	Find users whose names start with A or M and whose age is greater than 20.
+ db.users.find({name:{$regex:"^[AM]"},age:{$gt:20}})
+ --------------------------------------------------------------------------------------------------

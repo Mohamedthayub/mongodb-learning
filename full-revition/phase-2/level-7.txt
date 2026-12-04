@@ -1,0 +1,29 @@
+8. Level 7 – Array queries
+(Intermediate–Advanced) 8 exercises
+
+Practice querying arrays.
+No.	Exercise
+47	Find users who have MongoDB in their skills.
+db.users.find({skills:'MongoDB'})
+---------------------------------------------------
+48	Find users who have both Node.js and MongoDB in their skills.
+db.users.find({skills:{$in:['Node.js','MongoDB']}})
+------------------------------------------------------------------------
+49	Find users who have either Python or Java in their skills.
+db.users.find({skills:{$in:['Python','Java']}})
+----------------------------------------------------------
+50	Find users whose skills array contains exactly 2 elements.
+db.users.find({skills:{$size:2}})
+---------------------------------------------------
+51	Find users whose skills array contains JavaScript and React.
+ db.users.find({skills:{$in:['Javascript','React']}})
+ ---------------------------------------------------------------
+52	Find users who do not have Docker in their skills.
+ db.users.find({skills:{$nin:['Docker']}})
+ --------------------------------------
+53	Find users whose skills array contains at least one of HTML, CSS, or Figma.
+ db.users.find({skills:{$in:['HTML','CSS','Figma']}})
+ -----------------------------------------------------------------
+54	Find users whose skills array has exactly ["Python", "HTML"] in that order.
+db.users.find({skills:['Python','HTML']})
+ 

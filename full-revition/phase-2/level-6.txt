@@ -1,0 +1,16 @@
+No.	Exercise
+42	Find users who live in Chennai.
+db.users.find({'address.city':'Chennai'})
+----------------------------------------------
+43	Find users who live in Tamil Nadu.
+db.users.find({'address.state':'Tamil Nadu'})
+-------------------------------------------------------
+44	Find users who live in Bangalore and have salary greater than 50,000.
+db.users.find({$and:[{salary:{$gt:50000}},{'address.state':'Tamil Nadu'}]})
+-------------------------------------------------------------------
+45	Find users who live in Madurai OR Chennai.
+db.users.find({$or:[{'address.city':'Madurai'},{'address.city':'Chennai'}]})
+---------------------------------------------------------------------------
+46	Find users whose state is Tamil Nadu AND age is greater than 25.
+db.users.find({$and:[{'address.state':'Tamil Nadu'},{age:{$gt:25}}]})
+------------------------------------------------------------------------ 
